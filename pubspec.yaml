@@ -58,6 +58,10 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
 
+  # Simulates Firestore in the service tests. Later versions need
+  # cloud_firestore 6.4 or newer, which the app has not moved to yet.
+  fake_cloud_firestore: 4.1.0+1
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
