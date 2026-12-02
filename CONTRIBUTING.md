@@ -11,7 +11,7 @@ flutter test
 git diff --check
 ```
 
-[CI](#continuous-integration) runs the first three on every push and pull request. The tests in `test/` cover amount validation, the shared widgets, and the report calculations, including the monthly forecast and alerts, without Firebase. Pages and services that call Firebase are not tested yet, so a passing CI run says nothing about them; add Firebase doubles or emulator-backed integration tests before relying on the suite as a quality gate.
+[CI](#continuous-integration) runs the first three on every push and pull request. The tests in `test/` cover amount validation, the shared widgets, the report calculations (including the monthly forecast and alerts), and the transaction and savings services. The service tests run against a fake Firestore (`fake_cloud_firestore`, whose transactions `test/support/fake_firestore.dart` makes behave like Firestore's) and a fake signed-in user, so they need no Firebase project. The pages, sign-in, and the account and analytics services are not tested yet, and a fake cannot show how concurrent writes behave, so a passing CI run says nothing about those.
 
 For changes to records or totals, follow [the demo walkthrough](docs/DEMO.md). Also check empty accounts, invalid amounts, insufficient balance, sign-out/sign-in, multiple users, and a new month.
 
@@ -41,7 +41,7 @@ Analyzer findings, failing Flutter and rules tests, an out-of-date `pubspec.lock
 
 - Test concurrent submissions and failure handling for transactions, deposits, and goals against the Firestore emulator.
 - Verify in an emulator that account deletion removes nested records when monthly parent documents do not exist.
-- Add service, widget, and integration tests for budgeting flows.
+- Add widget and integration tests for the budgeting pages, and service tests for sign-in and account deletion.
 - Evaluate the monthly-total regression against a baseline with held-out error metrics, and test it with seeded multi-month data.
 - Persist notification settings/history and clarify sample alerts in the UI.
 - Add real screenshots and verified platform/build instructions.

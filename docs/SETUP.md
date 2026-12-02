@@ -74,4 +74,4 @@ Release builds are signed with your own upload key when `android/key.properties`
 | Prediction unavailable | Expenses in at least three completed calendar months are required; the current month does not count. Fitting errors or non-positive results can also prevent a prediction. |
 | Notification settings reset | Preferences/history are held in memory; persistent storage is not implemented. |
 
-See [development and validation](../CONTRIBUTING.md) for checks. The unit and widget tests run without Firebase and do not cover the Firebase-backed pages. The rules tests check `firestore.rules` on the local emulator, not the rules deployed to your project.
+See [development and validation](../CONTRIBUTING.md) for checks. The unit, widget, and service tests run without a Firebase project (the services use a fake Firestore) and do not cover the Firebase-backed pages. The rules tests check `firestore.rules` on the local emulator, not the rules deployed to your project.
