@@ -1,16 +1,16 @@
-import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:onlyfunds_v1/savings_service.dart';
 import 'package:onlyfunds_v1/transaction_service.dart';
 
 import 'support/fake_auth.dart';
+import 'support/fake_firestore.dart';
 
 void main() {
   late SavingsService savings;
   late TransactionService transactions;
 
   setUp(() {
-    final firestore = FakeFirebaseFirestore();
+    final firestore = TransactionalFakeFirestore();
     final auth = FakeAuth.signedIn('alice');
     savings = SavingsService(firestore: firestore, auth: auth);
     transactions = TransactionService(firestore: firestore, auth: auth);
